@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>استمارة اشتراك فى جمعية مفاتيح الخير</title>
+
+<style>
+*{ box-sizing:border-box; }
+
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:"Cairo", Arial;
+  background: linear-gradient(160deg,#0f766e,#22c55e);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:15px;
+  color:#fff;
+}
+
+.container{
+  width:100%;
+  max-width:420px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  border-radius:22px;
+  padding:25px 20px;
+  box-shadow:0 20px 45px rgba(0,0,0,0.35);
+  text-align:center;
+}
+
+/* الصورة */
+.logo{
+  width:100px;
+  margin-bottom:10px;
+  border-radius:50%;
+}
+
+h2{
+  color:#ffeb3b;
+}
+
+label{
+  display:block;
+  margin-top:12px;
+  text-align:right;
+}
+
+input, select, textarea{
+  width:100%;
+  padding:12px;
+  margin-top:5px;
+  border:none;
+  border-radius:10px;
+}
+
+button{
+  margin-top:20px;
+  width:100%;
+  padding:14px;
+  background:#25D366;
+  color:#fff;
+  border:none;
+  border-radius:12px;
+  font-size:16px;
+  cursor:pointer;
+}
+
+/* رسالة النجاح */
+.success{
+  display:none;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container" id="formBox">
+
+<!-- الصورة -->
+<img src="logo-charity.png" class="logo">
+
+<h2>استمارة اشتراك فى جمعية مفاتيح الخير</h2>
+
+<label>الاسم</label>
+<input type="text" id="name">
+
+<label>السن</label>
+<input type="number" id="age">
+
+<label>الوظيفه</label>
+<input type="text" id="job">
+
+<label>رقم الهاتف</label>
+<input type="tel" id="phone">
+
+<label>المجال</label>
+<select id="service">
+<option value="">اختر</option>
+<option>تحفيظ القران</option>
+<option>التعليم</option>
+<option>الصحة</option>
+<option>مساعدات ماديه</option>
+<option>تطوع</option>
+</select>
+
+<label>ملاحظات</label>
+<textarea id="notes"></textarea>
+
+<button onclick="sendWhatsApp()">ارسال</button>
+
+</div>
+
+<!-- رسالة التأكيد -->
+<div class="container success" id="successBox">
+
+<img src="">
+
+<h2>✅ تم فتح واتساب</h2>
+<p>من فضلك اضغط "إرسال" داخل واتساب لإكمال التسجيل</p>
+
+</div>
+
+<script>
+function sendWhatsApp(){
+
+const name = document.getElementById("name").value.trim();
+const age = document.getElementById("age").value.trim();
+const phone = document.getElementById("phone").value.trim();
+const job = document.getElementById("job").value.trim();
+const service = document.getElementById("service").value;
+const notes = document.getElementById("notes").value.trim();
+
+if(!name || !age || !phone){
+alert("من فضلك اكتب البيانات المطلوبة");
+return;
+}
+
+const message =
+`السلام عليكم 🌸
+أرغب في الاشتراك:
+
+الاسم: ${name}
+السن: ${age}
+الوظيفه: ${job}
+المجال: ${service}
+الهاتف: ${phone}
+ملاحظات: ${notes || "لا يوجد"}`;
+
+const url = `https://wa.me/201116271100?text=${encodeURIComponent(message)}`;
+
+window.open(url, "_blank");
+
+document.getElementById("formBox").style.display = "none";
+document.getElementById("successBox").style.display = "block";
+
+}
+</script>
+
+</body>
+</html>
